@@ -1,0 +1,44 @@
+{
+    "brand": "Subtitle Supply",
+    "networks": [
+          {
+                  "name": "caption_studio",
+                  "front_man": "caption_producer",
+                  "hocon": "./caption_studio.network.json",
+                  "description": "Turn a script into styled, timed captions for vertical video: split the script into caption units, compute how long each one stays on screen, pick a caption style from a fixed set of overlays, and preview the result in the browser.",
+                  "tags": ["captions", "subtitles", "vertical-video"],
+                  "sample_queries": [
+                            "Turn this script into 9:16 captions with the yellow highlight bar.",
+                            "How long should each caption stay on screen for a 30 second reel?",
+                            "Give me the SRT for this script.",
+                            "Which style works for a two line question and answer?"
+                  ]
+          }
+    ],
+    "allowed_peers": [],
+    "peer_policy": {
+          "mode": "closed",
+          "deny_origins": [],
+          "note": "No peer agentic sites yet."
+    },
+    "theme": { "primary": "#f9d21e" },
+    "linking": {
+          "protocol": "nsdeploy-link/v1",
+          "exports": [
+                  {
+                            "network": "caption_studio",
+                            "front_man": "caption_producer",
+                            "aliases": ["caption_studio", "caption_producer"],
+                            "url": "caption_studio"
+                  }
+          ],
+          "imports": [],
+          "link_updates": { "mode": "browser-local" }
+    },  "deployment": {
+          "mode": "static",
+          "self_contained_runtime": true,
+          "browser_mock": false,
+          "direct_byok": true,
+          "public_mcp_facade": false
+    }
+}
